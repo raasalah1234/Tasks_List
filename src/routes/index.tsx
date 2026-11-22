@@ -92,7 +92,7 @@ function Dashboard() {
 
   return (
     <div className="flex min-h-screen">
-      <AppSidebar tasks={tasks} completionRate={stats.completionRate} />
+      <AppSidebar />
 
       <div className="min-w-0 flex-1">
         {/* Mobile top bar */}

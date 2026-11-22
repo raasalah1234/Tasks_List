@@ -26,7 +26,7 @@ export function AppShell({ action, children }: { action?: ReactNode; children: R
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <Link
