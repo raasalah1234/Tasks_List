@@ -95,3 +95,41 @@ export function computeStats<T extends Pick<Task, "due_date" | "priority" | "com
   const completionRate = total === 0 ? 0 : Math.round((completed / total) * 100);
   return { total, completed, pending, upcoming, overdue, completionRate };
 }
+
+/** Case-insensitive match on title, subject or description. Empty query returns all tasks. */
+export function searchTasks<T extends Pick<Task, "title" | "subject" | "description">>(
+  tasks: T[],
+  query: string,
+): T[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return tasks;
+  return tasks.filter((t) =>
+    [t.title, t.subject, t.description].some((field) => field.toLowerCase().includes(q)),
+  );
+}
+
+/** Group tasks by their "YYYY-MM-DD" due date; each day lists higher priority first. */
+export function groupTasksByDate<T extends Pick<Task, "due_date" | "priority">>(
+  tasks: T[],
+): Map<string, T[]> {
+  const map = new Map<string, T[]>();
+  for (const task of sortByDueDate(tasks)) {
+    const list = map.get(task.due_date);
+    if (list) list.push(task);
+    else map.set(task.due_date, [task]);
+  }
+  return map;
+}
+
+/** Every day shown in a month grid: full weeks from the week containing the 1st to the week containing the last day. */
+export function monthGridDays(month: Date, weekStartsOn: 0 | 1 = 0): Date[] {
+  const first = new Date(month.getFullYear(), month.getMonth(), 1);
+  const last = new Date(month.getFullYear(), month.getMonth() + 1, 0);
+  const start = new Date(first);
+  start.setDate(first.getDate() - ((first.getDay() - weekStartsOn + 7) % 7));
+  const end = new Date(last);
+  end.setDate(last.getDate() + ((weekStartsOn + 6 - last.getDay() + 7) % 7));
+  const days: Date[] = [];
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) days.push(new Date(d));
+  return days;
+}
