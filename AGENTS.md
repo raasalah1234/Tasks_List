@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Task rules (filtering, due-date sorting, stats, upcoming window) live as pure functions in `src/lib/tasks.ts` with tests in `src/test/tasks.test.ts`; UI components must reuse them so counts stay consistent.
+- Task reads/writes go through the browser database client with React Query hooks in `src/lib/tasks-api.ts`; the tasks table is a shared list readable/writable without sign-in (RLS open to anon) until accounts are added.
